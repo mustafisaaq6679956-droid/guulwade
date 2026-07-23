@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guulwade Sports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Kufi+Arabic:wght@500;700;900&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B2545;
+    --blue:#4189DD;
+    --gold:#F4B400;
+    --sand:#E8DCC8;
+    --charcoal:#1C1C1C;
+    --off:#FAF7F2;
+    --line: rgba(11,37,69,0.12);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--off);
+    color:var(--charcoal);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  body[dir="rtl"]{
+    font-family:'Noto Sans Arabic','Inter',sans-serif;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Anton',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.95;
+  }
+
+  body[dir="rtl"] h1, body[dir="rtl"] h2, body[dir="rtl"] h3, body[dir="rtl"] .display{
+    font-family:'Noto Kufi Arabic',sans-serif;
+    text-transform:none;
+    letter-spacing:0;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);
+    border-bottom:3px solid var(--gold);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:1180px;margin:0 auto;
+    gap:16px;flex-wrap:wrap;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;color:var(--off);
+    font-family:'Anton',sans-serif;font-size:22px;letter-spacing:0.02em;
+    text-transform:uppercase;
+  }
+  body[dir="rtl"] .logo{font-family:'Noto Kufi Arabic',sans-serif;text-transform:none;}
+  .logo .dot{width:12px;height:12px;background:var(--gold);border-radius:50%;flex:none;}
+
+  nav.mainnav{display:flex;gap:28px;font-weight:600;font-size:14px;}
+  nav.mainnav a{color:var(--sand);opacity:0.85;transition:opacity .15s, color .15s;}
+  nav.mainnav a:hover{opacity:1;color:var(--gold);}
+
+  .lang-switch{display:flex;gap:6px;background:rgba(255,255,255,0.08);padding:4px;border-radius:999px;}
+  .lang-switch button{
+    border:none;background:transparent;color:var(--sand);
+    font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;
+    cursor:pointer;transition:background .15s,color .15s;
+    letter-spacing:0.03em;
+  }
+  .lang-switch button.active{background:var(--gold);color:var(--ink);}
+  .lang-switch button:focus-visible, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold);outline-offset:2px;
+  }
+
+  /* ---------- Ticker (signature element) ---------- */
+  .ticker{
+    background:var(--gold);color:var(--ink);
+    overflow:hidden;white-space:nowrap;
+    border-bottom:1px solid rgba(11,37,69,0.15);
+  }
+  .ticker-track{
+    display:inline-flex;gap:48px;padding:8px 0;
+    animation:scroll-left 32s linear infinite;
+  }
+  body[dir="rtl"] .ticker-track{animation:scroll-right 32s linear infinite;}
+  @keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @keyframes scroll-right{from{transform:translateX(0);}to{transform:translateX(50%);}}
+  .ticker-item{font-size:13px;font-weight:700;display:inline-flex;gap:8px;align-items:center;}
+  .ticker-item .score{background:var(--ink);color:var(--gold);padding:1px 8px;border-radius:4px;font-family:'Anton',sans-serif;letter-spacing:0.05em;}
+  body[dir="rtl"] .ticker-item .score{font-family:'Noto Kufi Arabic',sans-serif;}
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{animation:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse at top right, rgba(65,137,221,0.35), transparent 60%),
+      var(--ink);
+    color:var(--off);
+    padding:72px 0 56px;
+    position:relative;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr;}}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--gold);font-weight:700;font-size:13px;
+    letter-spacing:0.12em;text-transform:uppercase;margin-bottom:18px;
+  }
+  body[dir="rtl"] .eyebrow{letter-spacing:0;}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--gold);}
+
+  .hero h1{font-size:clamp(38px,6vw,66px);color:var(--off);}
+  .hero h1 span{color:var(--gold);}
+  .hero p.lede{margin-top:20px;max-width:46ch;font-size:17px;color:var(--sand);}
+
+  .cta-row{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .btn{
+    padding:13px 26px;border-radius:8px;font-weight:700;font-size:14px;
+    cursor:pointer;border:2px solid transparent;transition:transform .15s, background .15s;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--gold);color:var(--ink);}
+  .btn-ghost{background:transparent;border-color:rgba(250,247,242,0.35);color:var(--off);}
+
+  .match-card{
+    background:var(--off);color:var(--charcoal);
+    border-radius:16px;padding:26px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+    border:1px solid rgba(0,0,0,0.05);
+  }
+  .match-card .tag{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:0.1em;text-transform:uppercase;}
+  body[dir="rtl"] .match-card .tag{letter-spacing:0;}
+  .match-row{display:flex;align-items:center;justify-content:space-between;margin:18px 0;}
+  .team{display:flex;flex-direction:column;align-items:center;gap:8px;width:38%;text-align:center;}
+  .crest{
+    width:52px;height:52px;border-radius:50%;
+    background:var(--ink);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Anton',sans-serif;font-size:16px;flex:none;
+  }
+  body[dir="rtl"] .crest{font-family:'Noto Kufi Arabic',sans-serif;}
+  .team-name{font-size:13px;font-weight:700;}
+  .vs-score{font-family:'Anton',sans-serif;font-size:30px;color:var(--ink);}
+  body[dir="rtl"] .vs-score{font-family:'Noto Kufi Arabic',sans-serif;}
+  .match-meta{font-size:12px;color:#6b6b6b;text-align:center;border-top:1px dashed var(--line);padding-top:14px;margin-top:4px;}
+
+  /* ---------- Section shared ---------- */
+  section{padding:64px 0;}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:32px;gap:16px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(26px,3.6vw,38px);}
+  .section-head .sub{color:#6b6b6b;font-size:14px;font-weight:600;}
+
+  /* ---------- News ---------- */
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media (max-width:860px){.news-grid{grid-template-columns:1fr;}}
+  .news-card{
+    background:#fff;border-radius:14px;overflow:hidden;
+    border:1px solid var(--line);
+    transition:transform .18s, box-shadow .18s;
+  }
+  .news-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(11,37,69,0.12);}
+  .news-thumb{
+    height:150px;
+    background:linear-gradient(135deg,var(--blue),var(--ink));
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,0.85);font-family:'Anton',sans-serif;font-size:13px;letter-spacing:0.08em;
+  }
+  body[dir="rtl"] .news-thumb{font-family:'Noto Kufi Arabic',sans-serif;letter-spacing:0;}
+  .news-body{padding:20px;}
+  .news-cat{font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:0.08em;}
+  body[dir="rtl"] .news-cat{letter-spacing:0;}
+  .news-body h3{font-size:19px;margin:10px 0 8px;text-transform:none;font-family:'Inter',sans-serif;font-weight:800;letter-spacing:0;}
+  body[dir="rtl"] .news-body h3{font-family:'Noto Sans Arabic',sans-serif;}
+  .news-body p{font-size:14px;color:#555;}
+
+  /* ---------- Standings ---------- */
+  .standings{background:var(--ink);color:var(--off);}
+  .table-wrap{overflow-x:auto;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);}
+  table{width:100%;border-collapse:collapse;min-width:560px;}
+  th,td{padding:14px 16px;text-align:start;font-size:14px;}
+  thead th{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);border-bottom:2px solid rgba(244,180,0,0.3);}
+  body[dir="rtl"] thead th{letter-spacing:0;}
+  tbody tr{border-bottom:1px solid rgba(255,255,255,0.07);}
+  tbody tr:hover{background:rgba(255,255,255,0.04);}
+  td.pos{font-family:'Anton',sans-serif;color:var(--gold);width:36px;}
+  body[dir="rtl"] td.pos{font-family:'Noto Kufi Arabic',sans-serif;}
+  td.pts{font-weight:800;color:var(--gold);}
+
+  /* ---------- Footer ---------- */
+  footer{background:#081a33;color:var(--sand);padding:40px 0 28px;}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .footer-inner .logo{color:var(--off);}
+  .footer-links{display:flex;gap:20px;font-size:13px;}
+  .footer-note{font-size:12px;color:rgba(232,220,200,0.5);margin-top:20px;text-align:center;}
+
+  [data-i18n]{transition:opacity .12s;}
+</style>
+</head>
+<body dir="ltr">
+
+<header>
+  <div class="header-inner">
+    <div class="logo"><span class="dot"></span><span data-i18n="brand">Guulwade Sports</span></div>
+    <nav class="mainnav">
+      <a href="#scores" data-i18n="nav_scores">Live Scores</a>
+      <a href="#news" data-i18n="nav_news">News</a>
+      <a href="#standings" data-i18n="nav_standings">Standings</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button data-lang="so" class="active">SO</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="ar">AR</button>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow" data-i18n="hero_eyebrow">Horyaal 2026</div>
+      <h1 data-i18n="hero_title">Ku dhaqaaq <span>xamaasadda</span> ciyaaraha.</h1>
+      <p class="lede" data-i18n="hero_lede">Natiijooyinka toos ah, wararka, iyo horyaalka kubadda cagta Soomaaliyeed — dhammaan hal meel.</p>
+      <div class="cta-row">
+        <a href="#scores" class="btn btn-primary" data-i18n="hero_cta1">Eeg Natiijooyinka</a>
+        <a href="#news" class="btn btn-ghost" data-i18n="hero_cta2">Akhri Wararka</a>
+      </div>
+    </div>
+    <div class="match-card">
+      <div class="tag" data-i18n="match_tag">Ciyaarta Weyn — Maanta</div>
+      <div class="match-row">
+        <div class="team">
+          <div class="crest">HG</div>
+          <div class="team-name" data-i18n="team1">Horseed FC</div>
+        </div>
+        <div class="vs-score">2 – 1</div>
+        <div class="team">
+          <div class="crest">GB</div>
+          <div class="team-name" data-i18n="team2">Gaadiid FC</div>
+        </div>
+      </div>
+      <div class="match-meta" data-i18n="match_meta">Daqiiqadda 78' · Garoonka Konis, Muqdisho</div>
+    </div>
+  </div>
+</section>
+
+<section id="scores">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-i18n="scores_title">Natiijooyinka Toosan</h2>
+      <div class="sub" data-i18n="scores_sub">Cusbooneysiin kasta oo dhaca</div>
+    </div>
+    <div class="news-grid" id="scoreCards"></div>
+  </div>
+</section>
+
+<section id="news" style="background:var(--sand);">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-i18n="news_title">Wararka Ugu Dambeeyay</h2>
+      <div class="sub" data-i18n="news_sub">Falanqayn iyo warbixin</div>
+    </div>
+    <div class="news-grid" id="newsCards"></div>
+  </div>
+</section>
+
+<section id="standings" class="standings">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-i18n="standings_title" style="color:var(--off);">Horyaalka — Jaray</h2>
+      <div class="sub" style="color:var(--sand);" data-i18n="standings_sub">Kubadda Cagta Sare</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="th_pos">#</th>
+            <th data-i18n="th_club">Kooxda</th>
+            <th data-i18n="th_p">C</th>
+            <th data-i18n="th_w">G</th>
+            <th data-i18n="th_d">D</th>
+            <th data-i18n="th_l">L</th>
+            <th data-i18n="th_pts">Dhib.</th>
+          </tr>
+        </thead>
+        <tbody id="standingsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="logo"><span class="dot"></span><span data-i18n="brand">Guulwade Sports</span></div>
+      <div class="footer-links">
+        <a href="#scores" data-i18n="nav_scores">Live Scores</a>
+        <a href="#news" data-i18n="nav_news">News</a>
+        <a href="#standings" data-i18n="nav_standings">Standings</a>
+      </div>
+    </div>
+    <div class="footer-note" data-i18n="footer_note">© 2026 Guulwade Sports. Dhammaan xuquuqda way dhawan yihiin.</div>
+  </div>
+</footer>
+
+<script>
+const translations = {
+  so: {
+    brand: "Guulwade Sports",
+    nav_scores: "Natiijooyin", nav_news: "War", nav_standings: "Jaray",
+    hero_eyebrow: "Horyaal 2026",
+    hero_title: 'Ku dhaqaaq <span>xamaasadda</span> ciyaaraha.',
+    hero_lede: "Natiijooyinka toos ah, wararka, iyo horyaalka kubadda cagta Soomaaliyeed — dhammaan hal meel.",
+    hero_cta1: "Eeg Natiijooyinka", hero_cta2: "Akhri Wararka",
+    match_tag: "Ciyaarta Weyn — Maanta", team1: "Horseed FC", team2: "Gaadiid FC",
+    match_meta: "Daqiiqadda 78' · Garoonka Konis, Muqdisho",
+    scores_title: "Natiijooyinka Toosan", scores_sub: "Cusbooneysiin kasta oo dhaca",
+    news_title: "Wararka Ugu Dambeeyay", news_sub: "Falanqayn iyo warbixin",
+    standings_title: "Horyaalka — Jaray", standings_sub: "Kubadda Cagta Sare",
+    th_pos:"#", th_club:"Kooxda", th_p:"C", th_w:"G", th_d:"D", th_l:"L", th_pts:"Dhib.",
+    footer_note: "© 2026 Guulwade Sports. Dhammaan xuquuqda way dhawan yihiin.",
+    scores: [
+      {tag:"KUBADDA CAGTA", t1:"Horseed FC", t2:"Gaadiid FC", score:"2–1", meta:"Daqiiqadda 78' — Toos"},
+      {tag:"KUBADDA CAGTA", t1:"Banaadir United", t2:"Jazeera FC", score:"0–0", meta:"Daqiiqadda 34' — Toos"},
+      {tag:"XARAKADA GACANTA", t1:"Hilaac SC", t2:"Elman FC", score:"24–21", meta:"Wareegga 3aad"}
+    ],
+    news: [
+      {cat:"KUBADDA CAGTA", title:"Horseed waxay ku guuleysteen ciyaartii dheeraa", body:"Kooxda ayaa ku badisay tartanka horyaalka kaddib guul culus oo ay ka gaareen garoonka guriga."},
+      {cat:"XARAKADA GACANTA", title:"Kooxda qaranka oo diyaarsan koobka Afrika", body:"Tababaraha ayaa sheegay in ciyaartoyda ay heleen tababbar joogto ah oo loogu talagalay tartanka soo socda."},
+      {cat:"ORODKA", title:"Ordoyaal Soomaaliyeed oo ka qaybqaadan tartan caalami ah", body:"Dhallinyaro ka socota magaalooyinka kala duwan ayaa u diyaarsan tartanka fog-socodka."}
+    ],
+    standings: [
+      {pos:1, club:"Horseed FC", p:14, w:10, d:2, l:2, pts:32},
+      {pos:2, club:"Jazeera FC", p:14, w:9, d:3, l:2, pts:30},
+      {pos:3, club:"Banaadir United", p:14, w:8, d:4, l:2, pts:28},
+      {pos:4, club:"Gaadiid FC", p:14, w:7, d:3, l:4, pts:24},
+      {pos:5, club:"Heegan FC", p:14, w:6, d:4, l:4, pts:22}
+    ]
+  },
+  en: {
+    brand: "Guulwade Sports",
+    nav_scores: "Live Scores", nav_news: "News", nav_standings: "Standings",
+    hero_eyebrow: "2026 League",
+    hero_title: 'Feel the <span>pulse</span> of the game.',
+    hero_lede: "Live scores, breaking news, and full Somali football league coverage — all in one place.",
+    hero_cta1: "View Scores", hero_cta2: "Read News",
+    match_tag: "Featured Match — Today", team1: "Horseed FC", team2: "Gaadiid FC",
+    match_meta: "78' minute · Konis Stadium, Mogadishu",
+    scores_title: "Live Scores", scores_sub: "Updated as it happens",
+    news_title: "Latest News", news_sub: "Analysis and reports",
+    standings_title: "League Standings", standings_sub: "Premier Football League",
+    th_pos:"#", th_club:"Club", th_p:"P", th_w:"W", th_d:"D", th_l:"L", th_pts:"Pts",
+    footer_note: "© 2026 Guulwade Sports. All rights reserved.",
+    scores: [
+      {tag:"FOOTBALL", t1:"Horseed FC", t2:"Gaadiid FC", score:"2–1", meta:"78' — Live"},
+      {tag:"FOOTBALL", t1:"Banaadir United", t2:"Jazeera FC", score:"0–0", meta:"34' — Live"},
+      {tag:"BASKETBALL", t1:"Hilaac SC", t2:"Elman FC", score:"24–21", meta:"3rd Quarter"}
+    ],
+    news: [
+      {cat:"FOOTBALL", title:"Horseed edge out rivals in extra time thriller", body:"The home side battled through a physical match to move top of the league table after a hard-fought win."},
+      {cat:"BASKETBALL", title:"National squad prepares for Africa Cup", body:"The head coach says the team has been training intensively ahead of the continental tournament."},
+      {cat:"ATHLETICS", title:"Somali runners join international meet", body:"Young athletes from across the country are preparing for the upcoming long-distance competition."}
+    ],
+    standings: [
+      {pos:1, club:"Horseed FC", p:14, w:10, d:2, l:2, pts:32},
+      {pos:2, club:"Jazeera FC", p:14, w:9, d:3, l:2, pts:30},
+      {pos:3, club:"Banaadir United", p:14, w:8, d:4, l:2, pts:28},
+      {pos:4, club:"Gaadiid FC", p:14, w:7, d:3, l:4, pts:24},
+      {pos:5, club:"Heegan FC", p:14, w:6, d:4, l:4, pts:22}
+    ]
+  },
+  ar: {
+    brand: "قولوادي سبورت",
+    nav_scores: "النتائج المباشرة", nav_news: "الأخبار", nav_standings: "الترتيب",
+    hero_eyebrow: "دوري ٢٠٢٦",
+    hero_title: 'اشعر <span>بنبض</span> المباراة.',
+    hero_lede: "نتائج مباشرة، آخر الأخبار، وتغطية كاملة للدوري الصومالي لكرة القدم — كل ذلك في مكان واحد.",
+    hero_cta1: "عرض النتائج", hero_cta2: "قراءة الأخبار",
+    match_tag: "مباراة اليوم", team1: "حورسيد", team2: "غاديد",
+    match_meta: "الدقيقة ٧٨ · ملعب كونيس، مقديشو",
+    scores_title: "النتائج المباشرة", scores_sub: "تحديث لحظي بأول بأول",
+    news_title: "آخر الأخبار", news_sub: "تحليلات وتقارير",
+    standings_title: "ترتيب الدوري", standings_sub: "دوري الدرجة الممتازة",
+    th_pos:"#", th_club:"النادي", th_p:"لعب", th_w:"فوز", th_d:"تعادل", th_l:"خسارة", th_pts:"نقاط",
+    footer_note: "© ٢٠٢٦ قولوادي سبورت. جميع الحقوق محفوظة.",
+    scores: [
+      {tag:"كرة القدم", t1:"حورسيد", t2:"غاديد", score:"٢–١", meta:"الدقيقة ٧٨ — مباشر"},
+      {tag:"كرة القدم", t1:"بنادر يونايتد", t2:"الجزيرة", score:"٠–٠", meta:"الدقيقة ٣٤ — مباشر"},
+      {tag:"كرة السلة", t1:"هلاك", t2:"علمان", score:"٢٤–٢١", meta:"الربع الثالث"}
+    ],
+    news: [
+      {cat:"كرة القدم", title:"حورسيد يتغلب على منافسه في الوقت الإضافي", body:"خاض الفريق المضيف مباراة قوية ليتصدر جدول الترتيب بعد فوز صعب."},
+      {cat:"كرة السلة", title:"المنتخب الوطني يستعد لكأس أفريقيا", body:"يقول المدرب إن الفريق يخضع لتدريبات مكثفة استعدادًا للبطولة القارية."},
+      {cat:"ألعاب القوى", title:"عدّاؤون صوماليون ينضمون لبطولة دولية", body:"يستعد رياضيون شباب من مختلف المدن لمنافسة الجري لمسافات طويلة."}
+    ],
+    standings: [
+      {pos:1, club:"حورسيد", p:14, w:10, d:2, l:2, pts:32},
+      {pos:2, club:"الجزيرة", p:14, w:9, d:3, l:2, pts:30},
+      {pos:3, club:"بنادر يونايتد", p:14, w:8, d:4, l:2, pts:28},
+      {pos:4, club:"غاديد", p:14, w:7, d:3, l:4, pts:24},
+      {pos:5, club:"هيغان", p:14, w:6, d:4, l:4, pts:22}
+    ]
+  }
+};
+
+function render(lang){
+  const t = translations[lang];
+
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(t[key] !== undefined) el.innerHTML = t[key];
+  });
+
+  document.body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', lang);
+
+  document.querySelectorAll('.lang-switch button').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+
+  // Ticker
+  const track = document.getElementById('tickerTrack');
+  const items = t.scores.map(s => `<span class="ticker-item">${s.tag} · ${s.t1} <span class="score">${s.score}</span> ${s.t2} — ${s.meta}</span>`);
+  track.innerHTML = items.concat(items).join(''); // duplicate for seamless loop
+
+  // Score cards
+  const scoreCards = document.getElementById('scoreCards');
+  scoreCards.innerHTML = t.scores.map(s => `
+    <div class="news-card">
+      <div class="news-body">
+        <div class="news-cat">${s.tag}</div>
+        <h3>${s.t1} <span style="color:var(--blue)">${s.score}</span> ${s.t2}</h3>
+        <p>${s.meta}</p>
+      </div>
+    </div>`).join('');
+
+  // News cards
+  const newsCards = document.getElementById('newsCards');
+  newsCards.innerHTML = t.news.map(n => `
+    <div class="news-card">
+      <div class="news-thumb">${n.cat}</div>
+      <div class="news-body">
+        <div class="news-cat">${n.cat}</div>
+        <h3>${n.title}</h3>
+        <p>${n.body}</p>
+      </div>
+    </div>`).join('');
+
+  // Standings
+  const body = document.getElementById('standingsBody');
+  body.innerHTML = t.standings.map(r => `
+    <tr>
+      <td class="pos">${r.pos}</td>
+      <td>${r.club}</td>
+      <td>${r.p}</td>
+      <td>${r.w}</td>
+      <td>${r.d}</td>
+      <td>${r.l}</td>
+      <td class="pts">${r.pts}</td>
+    </tr>`).join('');
+}
+
+document.querySelectorAll('.lang-switch button').forEach(btn=>{
+  btn.addEventListener('click', () => render(btn.getAttribute('data-lang')));
+});
+
+render('so');
+</script>
+
+</body>
+</html>
